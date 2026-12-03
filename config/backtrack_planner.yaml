@@ -1,0 +1,25 @@
+backtrack_planner:
+  ros__parameters:
+    # Frames: the track is the pose of robot_frame in map_frame.
+    map_frame: FP_ENU0
+    robot_frame: base_link
+
+    # --- Tracking ---
+    tracking_rate: 10.0         # [Hz] TF sampling rate.
+    min_translation: 0.2        # [m] Record a new pose only after moving this far from the last one.
+    max_poses: 100000           # Oldest poses are dropped beyond this (<= 0: unlimited).
+    prune_reversals: true       # Driving back along the own track removes the retraced poses (no dead-end spurs).
+    jump_distance: 2.0          # [m] A sample-to-sample jump larger than this ...
+    max_speed: 3.0              # [m/s] ... that is also faster than this is a localization jump (<= 0: distance only).
+    clear_on_jump: true         # Clear the track on a localization jump (otherwise only warn).
+
+    # --- Planning ---
+    use_3d: false               # Distances in 3D (true) or in the XY plane (false).
+    goal_radius: 2.0            # [m] Backtrack until the track gets this close to the goal ...
+    local_min_hysteresis: 0.1   # [m] ... then continue to the nearest pose; stop once the distance grows by more than this.
+    include_current_pose: true  # Start the path at the current robot pose (not just the latest recorded one).
+    append_goal: false          # Append the goal pose itself after the last track pose.
+    orientation_mode: travel    # travel: headings along the backtrack direction; recorded: robot orientations as driven.
+    transform_tolerance: 0.2    # [s] Wait for the goal-frame transform at most this long.
+
+    track_publish_rate: 1.0     # [Hz] ~/track publishing (only when changed and subscribed; <= 0: off).
